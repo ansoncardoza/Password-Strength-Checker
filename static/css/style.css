@@ -1,0 +1,213 @@
+
+/* ========================================
+   GENERAL PAGE STYLING
+======================================== */
+
+html {
+    min-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+body {
+    background: linear-gradient(135deg, #10172a, #1e293b);
+    min-height: 100vh;
+    height: auto;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* ========================================
+   MAIN APPLICATION CONTAINER
+======================================== */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+}
+
+/* ========================================
+   MAIN APPLICATION CARD
+======================================== */
+
+.checker-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* ========================================
+   HEADINGS
+======================================== */
+
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #172554;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #172554;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+
+.form-label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-control {
+    padding: 12px;
+}
+
+.btn-primary {
+    background-color: #4f46e5;
+    border-color: #4f46e5;
+    padding: 12px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #3730a3;
+}
+
+/* ========================================
+   PASSWORD ANALYSIS RESULTS
+======================================== */
+
+.result-section {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.result-section h3 {
+    font-size: 20px;
+    color: #1e293b;
+}
+
+.result-section h5 {
+    font-size: 16px;
+    margin-top: 20px;
+    color: #334155;
+}
+
+.progress {
+    height: 12px;
+    background-color: #e2e8f0;
+}
+
+/* ========================================
+   SECURITY INFORMATION
+======================================== */
+
+.security-note {
+    font-size: 12px;
+    color: #64748b;
+    text-align: center;
+}
+
+#details,
+#feedback {
+    color: #475569;
+    font-size: 14px;
+}
+
+/* ========================================
+   HISTORY TABLE
+======================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.table th {
+    background-color: #eef2ff;
+    color: #172554;
+    white-space: nowrap;
+}
+
+.table td {
+    color: #475569;
+    white-space: nowrap;
+}
+
+/* ========================================
+   LISTS
+======================================== */
+
+ul {
+    color: #475569;
+    line-height: 1.8;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 576px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .checker-card {
+        padding: 24px 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+}
+
+/* History table with vertical scrolling */
+.history-table-container {
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+/* Keep table headings visible while scrolling */
+.history-table-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: #eef2ff;
+}

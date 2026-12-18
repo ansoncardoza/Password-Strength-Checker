@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="checker-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="/" class="btn btn-outline-primary btn-sm">Home</a>
+
+        <div>
+        <a href="/about" class="btn btn-outline-secondary btn-sm">About</a>
+        <a href="/history" class="btn btn-outline-secondary btn-sm">History</a>
+        <a href="/setting" class="btn btn-outline-secondary btn-sm">Settings</a>
+        </div>
+    </div>
+
+    <h1>Password Strength Checker</h1>
+            <p class="subtitle">
+                Evaluate password strength and understand password security.
+            </p>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Enter your password</label>
+
+                <div class="input-group">
+                    <input
+                        type="password"
+                        id="password"
+                        class="form-control"
+                        placeholder="Enter a password to analyze"
+                        maxlength="256"
+                        autocomplete="off"
+                    >
+
+                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button id="analyzeButton" class="btn btn-primary w-100">
+                Analyze Password
+            </button>
+
+            <div id="result" class="result-section mt-4" hidden>
+
+                <h3>Password Strength: <span id="strength"></span></h3>
+
+                <div class="progress mb-3">
+                    <div id="strengthBar" class="progress-bar" role="progressbar"></div>
+                </div>
+
+                <p>Guessability Score: <span id="score"></span>/4</p>
+
+                <h5>Password Details</h5>
+                <ul id="details"></ul>
+
+                <h5>Improvement Suggestions</h5>
+                <ul id="suggestions"></ul>
+
+                <h5>Guessability Feedback</h5>
+                <ul id="feedback"></ul>
+
+            </div>
+
+            <p class="security-note mt-4">
+                Your password is analyzed locally by this application.
+                Do not enter passwords you currently use for important accounts.
+            </p>
+
+        </div>
+    </div>
+
+<script>
+    window.APP_SETTINGS = {
+        minimumLength: {{ minimum_length | tojson }}
+    };
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

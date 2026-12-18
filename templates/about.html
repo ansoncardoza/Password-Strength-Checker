@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | Password Strength Checker</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="checker-card">
+
+            <h1>About This Project</h1>
+
+            <p class="subtitle">
+                Understanding password strength, guessability, and security.
+            </p>
+
+            <h4>Project Overview</h4>
+
+            <p>
+                Password Strength Checker is a Flask-based web application
+                designed to evaluate password characteristics, identify
+                common patterns, and estimate password guessability using
+                the zxcvbn library.
+            </p>
+
+            <p>
+                Password analysis is performed locally in the user's browser
+                using JavaScript, helping prevent raw passwords from being
+                transmitted to the Flask backend.
+            </p>
+
+            <h4>Key Features</h4>
+
+            <ul>
+                <li>Password strength classification: Weak, Medium, and Strong.</li>
+                <li>Character composition analysis covering uppercase letters, lowercase letters, numbers, and special characters.</li>
+                <li>Common password detection using a locally maintained dataset.</li>
+                <li>Repeated character and predictable pattern detection.</li>
+                <li>Guessability estimation using the zxcvbn library with a score from 0 to 4.</li>
+                <li>Dynamic recommendations for improving password strength.</li>
+                <li>Configurable minimum recommended password length through application settings.</li>
+                <li>Personal analysis history using SQLite.</li>
+                <li>Analysis timestamps displayed in Indian Standard Time (IST) using a 24-hour format.</li>
+            </ul>
+
+            <h4>Technology Stack</h4>
+
+            <ul>
+                <li>Python 3</li>
+                <li>Flask</li>
+                <li>SQLite</li>
+                <li>HTML5, CSS3, JavaScript</li>
+                <li>Bootstrap 5</li>
+                <li>zxcvbn</li>
+                <li>Pytest</li>
+            </ul>
+
+            <h4>Privacy and Security</h4>
+
+            <p>
+                Password analysis is performed locally in the browser.
+                Raw passwords and password hashes are not transmitted
+                to the Flask backend or stored in the application's database.
+            </p>
+
+            <p>
+                Only non-sensitive analysis metadata, such as password
+                length, strength classification, guessability score, and
+                character composition indicators, is sent to the backend
+                when an analysis is saved to history.
+            </p>
+
+            <p>
+                The application uses a local common-password dataset
+                and does not send passwords to third-party password-analysis
+                APIs.
+            </p>
+
+            <h4>Disclaimer</h4>
+
+            <p>
+                This application is developed for educational and
+                cybersecurity learning purposes. Password strength
+                classifications and guessability scores are estimates
+                and do not guarantee password security.
+            </p>
+
+            <p>
+                This tool should not be considered a replacement for
+                established password-management practices, secure
+                authentication mechanisms, or multi-factor authentication.
+            </p>
+
+            <a href="/" class="btn btn-primary mt-3">
+                Back to Password Checker
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>
